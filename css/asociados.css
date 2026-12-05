@@ -1,0 +1,576 @@
+:root {
+/* Base Yuri Island */
+    --bg-body: #170c14;
+    --bg-navbar: #1d0f19;
+    --bg-surface: #241320;
+    --bg-input: #271523;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --text-primary: #f9f5f8;
+    --text-secondary: #cbbac6;
+    --text-muted: #968390;
+    --yi-pink: #f48fb1;
+    --yi-pill: #4a2346;
+
+    /* Paleta propia Kanashi no Scan (extraída de su logo) */
+    --kanashi-plum: #2e1938;
+    --kanashi-plum-light: #442552;
+    --kanashi-slate: #3b4664;
+    --kanashi-sakura: #f7a8c4;
+    --kanashi-sakura-soft: rgba(247, 168, 196, 0.28);
+    --kanashi-hero-bg: linear-gradient(125deg, #271530 0%, #3d214a 52%, #313854 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: var(--bg-navbar);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.9rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.navbar-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #e497b8;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.nav-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.38rem 0.78rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-item.active {
+    background-color: var(--yi-pill);
+    color: #ffffff;
+}
+
+/* DROPDOWN ASOCIADOS */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 230px;
+    background-color: #26152d;
+    border: 1px solid var(--kanashi-sakura-soft);
+    border-radius: 12px;
+    padding: 0.45rem;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    z-index: 100;
+}
+
+.dropdown.open .dropdown-menu {
+    display: flex;
+}
+
+.dropdown-scan-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.dropdown-scan-item:hover {
+    background-color: var(--kanashi-plum-light);
+}
+
+.dropdown-scan-item img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    border: 1px solid var(--kanashi-sakura);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.88rem;
+}
+
+.auth-link,
+.admin-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.auth-link:hover,
+.admin-link:hover {
+    color: #fff;
+}
+
+.theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* MAIN */
+.main-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+/* HERO CON IDENTIDAD KANASHI NO SCAN */
+.scan-hero {
+    background: var(--kanashi-hero-bg);
+    border: 1px solid var(--kanashi-sakura-soft);
+    border-radius: 18px;
+    padding: 2.25rem 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.scan-hero-info {
+    max-width: 620px;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--kanashi-sakura);
+    margin-bottom: 0.65rem;
+}
+
+.scan-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 0.8rem;
+}
+
+.scan-description {
+    color: #e2d4e6;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+}
+
+.scan-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.stat-pill {
+    background: rgba(20, 11, 26, 0.65);
+    border: 1px solid var(--kanashi-sakura-soft);
+    border-radius: 12px;
+    padding: 0.65rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.stat-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--kanashi-sakura);
+}
+
+/* MARCO CIRCULAR PARA EL LOGO DE KANASHI (Fondo blanco limpio como la imagen original) */
+.scan-logo-frame {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(135deg, var(--kanashi-sakura), var(--kanashi-plum-light));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+}
+
+.scan-logo-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ffffff;
+    display: block;
+}
+
+/* FILTROS */
+.filters-bar {
+    margin-top: 1.75rem;
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted);
+}
+
+.search-box input {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.85rem 1rem 0.85rem 2.65rem;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: var(--kanashi-sakura);
+}
+
+.select-group {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.filter-select {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+/* ENCABEZADO DE SECCIÓN */
+.section-header {
+    margin-top: 2rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.section-title span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.section-subtitle {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+/* GRID DE OBRAS */
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.4rem;
+}
+
+.work-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+    cursor: pointer;
+}
+
+.work-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--kanashi-sakura);
+}
+
+.work-cover-wrapper {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #120912;
+}
+
+.work-cover-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.work-views-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(24, 13, 30, 0.88);
+    border: 1px solid var(--kanashi-sakura-soft);
+    color: var(--kanashi-sakura);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.28rem 0.55rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.work-status-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(46, 25, 56, 0.92);
+    border: 1px solid var(--kanashi-sakura-soft);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.24rem 0.55rem;
+    border-radius: 6px;
+}
+
+.work-info {
+    padding: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.work-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.work-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ESTADO VACÍO (Idéntico a Ricolinos en Yuri Island) */
+.empty-state {
+    background-color: #24131f;
+    border: 1px dashed rgba(247, 168, 196, 0.25);
+    border-radius: 16px;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.empty-flower {
+    font-size: 2.75rem;
+    color: var(--kanashi-sakura);
+    line-height: 1;
+}
+
+.empty-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.empty-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.empty-reset-btn {
+    margin-top: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--kanashi-sakura-soft);
+    color: var(--kanashi-sakura);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.empty-reset-btn:hover {
+    background-color: var(--kanashi-plum-light);
+    color: #fff;
+}
+
+/* FOOTER CENTRADO IDÉNTICO AL DE PRODUCCIÓN */
+.site-footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-subtle);
+    background-color: #190d16;
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.footer-copy {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.footer-counter {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+}
+
+.footer-counter strong {
+    font-weight: 700;
+    color: #fff;
+}
+
+.footer-note {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.footer-socials {
+    margin-top: 0.45rem;
+    display: flex;
+    gap: 1.25rem;
+}
+
+.footer-socials a {
+    color: var(--yi-pink);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.footer-socials a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .scan-hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+    }
+    .scan-stats {
+        justify-content: center;
+    }
+    .scan-logo-frame {
+        width: 175px;
+        height: 175px;
+    }
+}

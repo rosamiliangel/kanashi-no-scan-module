@@ -1,1 +1,153 @@
-# Inicio
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanashi no Scan — Asociados | Yuri Island</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/asociados.css" />
+</head>
+
+<body>
+<!-- HEADER IDÉNTICO AL DE YURI ISLAND -->
+<header class="navbar">
+    <div class="navbar-container">
+        <a href="../index.html" class="brand">
+            <img src="../assets/logos/yuri-island-logo.png" alt="Yuri Island" class="brand-logo" onerror="this.style.display='none'" />
+            <span class="brand-name">Yuri Island</span>
+        </a>
+
+        <nav class="nav-links">
+            <div class="nav-row">
+            <a href="../index.html" class="nav-item">Inicio</a>
+            <a href="#" class="nav-item">Mangas</a>
+            <a href="#" class="nav-item">Manhuas</a>
+            <a href="#" class="nav-item">Manhwas</a>
+            <a href="#" class="nav-item">Oel</a>
+            <a href="#" class="nav-item">Ricolinos</a>
+            <a href="#" class="nav-item">Favoritos</a>
+            <a href="#" class="nav-item">Staff</a>
+            </div>
+            <div class="nav-row">
+            <a href="#" class="nav-item">Acerca de Yuri Island</a>
+            <a href="#" class="nav-item">Contacto</a>
+            <a href="#" class="nav-item">Comunidad</a>
+            <!-- PESTAÑA ASOCIADOS -->
+            <div class="dropdown" id="asociados-dropdown">
+                <button class="nav-item active dropdown-trigger" type="button" aria-expanded="false">
+                Asociados
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                </button>
+            <div class="dropdown-menu" id="asociados-menu"></div>
+            </div>
+            </div>
+        </nav>
+
+        <div class="nav-actions">
+        <a href="#" class="auth-link">Entrar / Crear cuenta</a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+        </button>
+        <a href="#" class="admin-link">Administración</a>
+        </div>
+    </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+    <!-- HERO CON LA IDENTIDAD DE KANASHI NO SCAN -->
+    <section class="scan-hero">
+        <div class="scan-hero-info">
+            <span class="hero-eyebrow">✿ SCAN ASOCIADO • GL &amp; YURI MANHWA</span>
+            <h1 class="scan-title" id="scan-name">Kanashi no Scan</h1>
+            <p class="scan-description" id="scan-description">
+                GL &amp; Yuri Manhwa — Traducciones hechas con cariño para los amantes del género.
+            </p>
+
+        <div class="scan-stats">
+            <div class="stat-pill">
+                <span class="stat-label">Obras en catálogo</span>
+                <strong class="stat-value" id="scan-total-works">0</strong>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-label">Visitas acumuladas del Scan</span>
+                <strong class="stat-value" id="scan-total-views">0</strong>
+            </div>
+        </div>
+        </div>
+
+        <!-- LOGO CIRCULAR / EMBLEMA DE KANASHI -->
+        <div class="scan-hero-media">
+            <div class="scan-logo-frame">
+                <img id="scan-logo" src="../assets/logos/kanashi-no-scan.jpeg" alt="Kanashi no Scan" />
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+    <section class="filters-bar">
+        <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        <input type="text" id="search-input" placeholder="Busca por título, autora o género..." />
+        </div>
+
+        <div class="select-group">
+        <select id="status-filter" class="filter-select" aria-label="Filtrar por estado">
+            <option value="all">Todos los estados</option>
+            <option value="En emisión">En emisión</option>
+            <option value="Finalizado">Finalizado</option>
+        </select>
+
+        <select id="sort-filter" class="filter-select" aria-label="Ordenar obras">
+            <option value="recent">Más recientes</option>
+            <option value="views">Más vistas</option>
+            <option value="title">Alfabético (A-Z)</option>
+        </select>
+        </div>
+    </section>
+
+    <!-- ENCABEZADO DE SECCIÓN (Igual a "Biblioteca (7) / Todas las historias") -->
+    <div class="section-header">
+        <h2 class="section-title">Obras del Scan <span id="works-count-label">(0)</span></h2>
+        <span class="section-subtitle">GL &amp; Yuri Manhwa</span>
+    </div>
+
+    <!-- CUADRÍCULA DE OBRAS -->
+    <section class="works-section">
+        <div class="works-grid" id="works-grid"></div>
+
+    <!-- ESTADO VACÍO IDÉNTICO AL DE YURI ISLAND -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-flower" aria-hidden="true">✿</div>
+            <h3 class="empty-title">Aún no hay historias aquí</h3>
+            <p class="empty-subtitle">Prueba otra búsqueda o añade una obra desde Administración.</p>
+            <button type="button" class="empty-reset-btn" id="reset-filters-btn">Ver todas</button>
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER CENTRADO IDÉNTICO AL DE PRODUCCIÓN -->
+<footer class="site-footer">
+    <p class="footer-copy">Todos los derechos reservados a Yuri Island</p>
+    <p class="footer-counter">Visitas a la web: <strong id="global-site-views">1568</strong></p>
+    <p class="footer-note">Una visita por navegador al día. Las visitas por obra aparecen en sus fichas.</p>
+    <div class="footer-socials">
+        <a href="#" target="_blank" rel="noopener">Discord ↗</a>
+        <a href="#" target="_blank" rel="noopener">Facebook ↗</a>
+    </div>
+</footer>
+
+<script src="../js/asociados.js"></script>
+</body>
+</html>
